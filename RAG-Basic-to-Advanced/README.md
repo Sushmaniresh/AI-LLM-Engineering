@@ -28,7 +28,7 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 |---|---|---|---|
 | 3 | Section Intro | 1 min | ✅ |
 | 4 | Intro to RAG & Core Concepts ([notes](#11-what-is-rag)) | 3 min | ✅ |
-| 5 | Principles, Traditional Methods vs RAG | 4 min | ⏳ |
+| 5 | Principles, Traditional Methods vs RAG ([notes](#12-rag-vs-fine-tuning)) | 4 min | ✅ |
 | 6 | Real-world applications and use cases | 2 min | ⏳ |
 | 7 | Understanding Retrieval-Augmented Generation architecture | 4 min | ⏳ |
 
@@ -60,6 +60,24 @@ Without RAG, answers can be **hallucinated** (made up) or **outdated**.
 - **External knowledge:** the model uses data it was never trained on
 - **Fresh data:** new documents are picked up without retraining the model
 - **Grounded answers:** answers come from real context, so less hallucination
+
+**My explanation:** _(to add)_
+
+### 1.2 RAG vs fine-tuning
+
+**2 principles of RAG:**
+1. **Ground answers in facts:** LLMs confidently make things up (e.g. yesterday's news); RAG gives them real facts first.
+2. **Add knowledge without retraining:** fine-tuning is slow and expensive; RAG fetches info when needed.
+
+| | Fine-tuning | RAG |
+|---|---|---|
+| **Where knowledge lives** | Inside the model's weights | In a separate database the model reads from |
+| **Updating** | Retrain the model (slow, costly) | Add or delete a document |
+| **Removing data** | Almost impossible once trained | Delete it from the database |
+| **Accuracy** | Can still hallucinate | More grounded in given context |
+| **Explainability** | Black box | Know which document was used (citations) |
+
+**Interview bonus:** not opposites. **Fine-tuning changes how a model behaves** (tone, format, a special task). **RAG changes what it knows** (facts, fresh data). Real systems often use both.
 
 **My explanation:** _(to add)_
 
