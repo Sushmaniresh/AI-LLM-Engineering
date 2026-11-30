@@ -1,48 +1,28 @@
-# Basic to Advanced RAG · Notes
+# Ultimate RAG Bootcamp (LangChain, LangGraph, LangSmith) · Notes
 
-> Retrieval Augmented Generation from the ground up: embeddings, chunking, vector databases and retrieval, then advanced techniques to make answers more accurate and grounded.
+> Building RAG systems end to end with LangChain, then agentic RAG with LangGraph, and tracing/evaluating them with LangSmith.
 
-**Course:** [Basic to Advanced Retrieval Augmented Generation (RAG) Course](https://www.udemy.com/course/basic-to-advanced-retreival-augmented-generation-rag-course/) (Udemy)
+**Course:** [Ultimate RAG Bootcamp Using LangChain, LangGraph & LangSmith](https://www.udemy.com/course/ultimate-rag-bootcamp-using-langchainlanggraph-langsmith/) (Udemy)
 **Started:** Nov 30, 2026
 
 ## 🎯 Why I'm taking it
-RAG depth (embedding models, vectorization, retrieval quality) was a gap in past interviews. Goal: be able to explain every step of a RAG pipeline simply and build one end to end.
+RAG depth (embedding models, vectorization, retrieval quality) was a gap in past interviews. Goal: explain every step of a RAG pipeline simply and build one end to end, including agentic RAG and evaluation.
 
 ## 📋 Progress
 
 ✅ done · 🟡 in progress · ⏳ not started
 
-| # | Section | What it covers | Hands-on | Status |
-|---|---|---|---|---|
-| 0 | Course roadmap | The 6 sections and the 4 parts of a RAG pipeline | | ✅ |
-| 1 | RAG fundamentals | What RAG is, its architecture, benefits, why we use it | | 🟡 |
-| 2 | Large language models | Open vs closed source models, context and context limits, which model to use when | Run an open-source model locally | ⏳ |
-| 3 | Vector databases and embeddings | How vector DBs differ from normal DBs; FAISS (local), Pinecone (cloud); Annoy and HNSW, speed vs accuracy | Turn text, images and audio into vectors and visualize them | ⏳ |
-| 4 | LangChain | Document loaders, why it's the go-to RAG framework | Split text into chunks | ⏳ |
-| 5 | Advanced techniques | Advanced chunking, query expansion, indexing, retrieval, prompt caching (cost and speed) | | ⏳ |
-| 6 | Projects: 3 chatbots | Website chatbot with memory, SQL chatbot (can do sums/averages, unlike CSV), multimodal PDF chatbot (text + images) | Build all three; AWS deploy guides | ⏳ |
-
-### Section 1 lectures (Udemy section 2: RAG fundamentals)
-
-| Lecture | Title | Length | Status |
-|---|---|---|---|
-| 3 | Section Intro | 1 min | ✅ |
-| 4 | Intro to RAG & Core Concepts ([notes](#11-what-is-rag)) | 3 min | ✅ |
-| 5 | Principles, Traditional Methods vs RAG ([notes](#12-rag-vs-fine-tuning)) | 4 min | ✅ |
-| 6 | Real-world applications and use cases ([notes](#13-rag-use-cases)) | 2 min | ✅ |
-| 7 | Understanding Retrieval-Augmented Generation architecture | 4 min | ⏳ |
-
-## 🧩 The 4 parts of a RAG pipeline (from the roadmap)
-1. **Documents:** the data we want the model to answer from
-2. **LLM:** the model that writes the answer
-3. **Vector database + embeddings:** turn text into numbers and find the most relevant pieces
-4. **Framework (LangChain):** connects all of the above
+| # | Section | Status |
+|---|---|---|
+| 1 | | 🟡 |
 
 ---
 
 ## 🧠 Notes
 
-### 1.1 What is RAG?
+## RAG basics (carried over from my first RAG lectures)
+
+### What is RAG?
 
 **In simple words:** an LLM only knows what it learned in training and can't look things up. RAG lets it look things up first:
 
@@ -63,7 +43,7 @@ Without RAG, answers can be **hallucinated** (made up) or **outdated**.
 
 **My explanation:** _(to add)_
 
-### 1.2 RAG vs fine-tuning
+### RAG vs fine-tuning
 
 **2 principles of RAG:**
 1. **Ground answers in facts:** LLMs confidently make things up (e.g. yesterday's news); RAG gives them real facts first.
@@ -81,7 +61,7 @@ Without RAG, answers can be **hallucinated** (made up) or **outdated**.
 
 **My explanation:** _(to add)_
 
-### 1.3 RAG use cases
+### RAG use cases
 
 | Use case | Example |
 |---|---|

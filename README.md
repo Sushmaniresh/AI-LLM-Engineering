@@ -4,7 +4,7 @@ Notes and materials on LLM engineering.
 
 ## Contents
 
-- **[RAG-Basic-to-Advanced](RAG-Basic-to-Advanced/)** ([notes](RAG-Basic-to-Advanced/README.md)): Udemy course on Retrieval Augmented Generation, from embeddings, chunking and vector databases to advanced retrieval and evaluation *(in progress)*.
+- **[Ultimate-RAG-Bootcamp](Ultimate-RAG-Bootcamp/)** ([notes](Ultimate-RAG-Bootcamp/README.md)): Udemy RAG bootcamp with LangChain, LangGraph and LangSmith: embeddings, vector databases, retrieval, agentic RAG and evaluation *(in progress)*.
 - **[LLM-Token-Optimization](LLM-Token-Optimization/)** ([cheatsheet](LLM-Token-Optimization/README.md)) — token economics, prompt compression, context compaction, semantic caching, and dynamic model routing, plus a pricing & ROI calculator reference.
 - **[AI-Builder-n8n](AI-Builder-n8n/)** ([notes](AI-Builder-n8n/README.md)) — 3-week track: n8n workflows → voice agents & RAG → multi-agent systems & MCP *(in progress: Week 1)*.
 - **[Agentic-AI-Frameworks](Agentic-AI-Frameworks/)** ([notes](Agentic-AI-Frameworks/README.md)): comparing n8n, LangChain/LangGraph, CrewAI and AutoGen, and how to choose between workflows, single agents and multi-agent systems.
