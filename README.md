@@ -13,6 +13,13 @@ Notes and materials on LLM engineering.
 - **[vLLM](vLLM/)** ([notes](vLLM/README.md)): LLM inference and serving with vLLM, covering PagedAttention, continuous batching, the OpenAI-compatible server, quantization and distributed inference *(in progress)*.
 - **[Deploy-Production-Ready-Agents](Deploy-Production-Ready-Agents/)** ([notes](Deploy-Production-Ready-Agents/README.md)): Google Skills path (GEAR program) on deploying agents to Vertex AI Agent Engine and Cloud Run, with MCP and A2A for enterprise connectivity *(in progress)*.
 
+## 🗓️ Up next
+
+| Course | Provider | Why | When |
+|---|---|---|---|
+| [Neo4j Certified Professional](https://graphacademy.neo4j.com/) | Neo4j GraphAcademy (free) | Graph databases + GraphRAG; free certificate | Alongside RAG Bootcamp sections 23–24 |
+| [AI Agents Course](https://huggingface.co/learn/agents-course) | Hugging Face (free) | Agents, tools, frameworks; free certificate | After RAG Bootcamp Part 2 (agentic RAG) |
+
 ## Certificates
 
 | Course | Provider | Date | Verify |
