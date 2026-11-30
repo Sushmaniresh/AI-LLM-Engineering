@@ -4,7 +4,6 @@ Notes and materials on LLM engineering.
 
 ## Contents
 
-- **[Python](Python/)** ([roadmap](Python/README.md)): revision notes from basics to advanced (OOP, generators, decorators, async, typing, pytest), with simple explanations and interview questions for each topic *(in progress)*.
 - **[LLM-Token-Optimization](LLM-Token-Optimization/)** ([cheatsheet](LLM-Token-Optimization/README.md)) — token economics, prompt compression, context compaction, semantic caching, and dynamic model routing, plus a pricing & ROI calculator reference.
 - **[AI-Builder-n8n](AI-Builder-n8n/)** ([notes](AI-Builder-n8n/README.md)) — 3-week track: n8n workflows → voice agents & RAG → multi-agent systems & MCP *(in progress: Week 1)*.
 - **[Agentic-AI-Frameworks](Agentic-AI-Frameworks/)** ([notes](Agentic-AI-Frameworks/README.md)): comparing n8n, LangChain/LangGraph, CrewAI and AutoGen, and how to choose between workflows, single agents and multi-agent systems.
