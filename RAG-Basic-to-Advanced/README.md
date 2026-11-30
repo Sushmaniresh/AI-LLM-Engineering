@@ -29,7 +29,7 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 | 3 | Section Intro | 1 min | ✅ |
 | 4 | Intro to RAG & Core Concepts ([notes](#11-what-is-rag)) | 3 min | ✅ |
 | 5 | Principles, Traditional Methods vs RAG ([notes](#12-rag-vs-fine-tuning)) | 4 min | ✅ |
-| 6 | Real-world applications and use cases | 2 min | ⏳ |
+| 6 | Real-world applications and use cases ([notes](#13-rag-use-cases)) | 2 min | ✅ |
 | 7 | Understanding Retrieval-Augmented Generation architecture | 4 min | ⏳ |
 
 ## 🧩 The 4 parts of a RAG pipeline (from the roadmap)
@@ -80,6 +80,20 @@ Without RAG, answers can be **hallucinated** (made up) or **outdated**.
 **Interview bonus:** not opposites. **Fine-tuning changes how a model behaves** (tone, format, a special task). **RAG changes what it knows** (facts, fresh data). Real systems often use both.
 
 **My explanation:** _(to add)_
+
+### 1.3 RAG use cases
+
+| Use case | Example |
+|---|---|
+| **Content creation** | News/blog writing grounded in real sources |
+| **Customer feedback analysis** | Store feedback from all channels, ask "what do customers complain about most?" |
+| **Market intelligence / research** | Perplexity: reads documents, answers with facts |
+| **Personalized recommendations** | Per user group; financial reports grounded in live market data |
+| **Chatbots over docs** | "Talk to your documentation": support bots, help desks |
+
+**Link to my project:** market intelligence + finance reports = my **market-news-agent** (fetch real market news, LLM writes a grounded research brief).
+
+**Catch:** grouping users (clustering) is classic ML, not RAG. RAG comes in when the LLM explains or writes the recommendation using retrieved data.
 
 ## ❓ Interview questions I should answer after this course
 - What is RAG and why use it instead of fine-tuning?
