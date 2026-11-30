@@ -15,7 +15,7 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 | # | Section | What it covers | Hands-on | Status |
 |---|---|---|---|---|
 | 0 | Course roadmap | The 6 sections and the 4 parts of a RAG pipeline | | ✅ |
-| 1 | RAG fundamentals | What RAG is, its architecture, benefits, why we use it | | ⏳ |
+| 1 | RAG fundamentals | What RAG is, its architecture, benefits, why we use it | | 🟡 |
 | 2 | Large language models | Open vs closed source models, context and context limits, which model to use when | Run an open-source model locally | ⏳ |
 | 3 | Vector databases and embeddings | How vector DBs differ from normal DBs; FAISS (local), Pinecone (cloud); Annoy and HNSW, speed vs accuracy | Turn text, images and audio into vectors and visualize them | ⏳ |
 | 4 | LangChain | Document loaders, why it's the go-to RAG framework | Split text into chunks | ⏳ |
@@ -32,8 +32,26 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 
 ## 🧠 Notes
 
-### In simple words: what is RAG?
-_(write in my own words after the first section)_
+### 1.1 What is RAG?
+
+**In simple words:** an LLM only knows what it learned in training and can't look things up. RAG lets it look things up first:
+
+1. **Retrieve:** find relevant info (documents, a database, web search)
+2. **Augment:** add that info to the prompt with the user's question
+3. **Generate:** the LLM answers using that info
+
+Without RAG, answers can be **hallucinated** (made up) or **outdated**.
+
+**Examples:** Perplexity (searches the web, answers with sources), Claude Projects (answers from documents you upload).
+
+**How the right info is found (vector search):** split documents into **chunks** → turn each chunk into numbers (**embeddings**) → store them in a **vector database** → at question time, pull out the most similar chunks and give them to the LLM.
+
+**3 core ideas:**
+- **External knowledge:** the model uses data it was never trained on
+- **Fresh data:** new documents are picked up without retraining the model
+- **Grounded answers:** answers come from real context, so less hallucination
+
+**My explanation:** _(to add)_
 
 ## ❓ Interview questions I should answer after this course
 - What is RAG and why use it instead of fine-tuning?
