@@ -22,6 +22,16 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 | 5 | Advanced techniques | Advanced chunking, query expansion, indexing, retrieval, prompt caching (cost and speed) | | ⏳ |
 | 6 | Projects: 3 chatbots | Website chatbot with memory, SQL chatbot (can do sums/averages, unlike CSV), multimodal PDF chatbot (text + images) | Build all three; AWS deploy guides | ⏳ |
 
+### Section 1 lectures (Udemy section 2: RAG fundamentals)
+
+| Lecture | Title | Length | Status |
+|---|---|---|---|
+| 3 | Section Intro | 1 min | ✅ |
+| 4 | Intro to RAG & Core Concepts ([notes](#11-what-is-rag)) | 3 min | ✅ |
+| 5 | Principles, Traditional Methods vs RAG | 4 min | ⏳ |
+| 6 | Real-world applications and use cases | 2 min | ⏳ |
+| 7 | Understanding Retrieval-Augmented Generation architecture | 4 min | ⏳ |
+
 ## 🧩 The 4 parts of a RAG pipeline (from the roadmap)
 1. **Documents:** the data we want the model to answer from
 2. **LLM:** the model that writes the answer
