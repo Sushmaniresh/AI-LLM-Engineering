@@ -111,6 +111,8 @@ flowchart LR
 | **Freshness** | Update the database hourly or daily; no retraining |
 | **Compliance** | Answers can cite approved sources, with an audit trail of which document was used |
 
+**Where it's used most:** finance, e-commerce, healthcare, manufacturing, legal and education. The common thread is lots of private documents that change often.
+
 > ⚠️ The slides show big numbers (e.g. "$150M saved", "94% fewer hallucinations", "312% ROI"). I couldn't verify them, so I won't quote them in interviews. The 4 reasons above are what matter.
 
 ### 2.3 Prompt engineering vs fine-tuning vs RAG
