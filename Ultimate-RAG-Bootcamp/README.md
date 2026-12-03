@@ -55,6 +55,13 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 
 **In simple words:** a normal LLM is like a student in a **closed-book exam**: it can only use what it memorized during training. A RAG system is a student in an **open-book exam**: it looks up the right pages first, then answers.
 
+**The problem:** an LLM only knows its training data, up to a cutoff date (say July 2023). Two kinds of questions it can't answer alone:
+
+| Question | Why the LLM fails | Fix |
+|---|---|---|
+| "What's today's AI news?" | Happened after the cutoff | Give it a **web search tool**: the LLM calls the API, gets results, answers |
+| "What's the latest leave policy at my company?" | Private data, never in training | **RAG**: company docs live in a **vector database**; the chatbot retrieves the matching policy text and answers from it |
+
 **R, A, G:**
 1. **Retrieval:** find the relevant information (using a vector database and similarity search)
 2. **Augmentation:** add that information, plus useful **metadata**, to the prompt
