@@ -96,6 +96,8 @@ flowchart LR
 
 **Chef analogy:** an LLM is a chef asked for a dish from a country it doesn't know. Without a recipe book it either **guesses (hallucination)** or says "I don't know". With a recipe book (the vector database) it can make the real dish.
 
+**How the "books" get stored:** text (and also images, audio or video) is turned into vectors with an **embedding model**, and those vectors go into the vector database. Searching the database means finding the vectors closest to the question's vector.
+
 **Example: customer support**
 - *Without RAG:* "What's your return policy for Black Friday items?" → "Most companies offer 30-day returns..." (generic, useless)
 - *With RAG:* searches the company policy docs → "Black Friday items have a 60-day window until Jan 31; electronics 15 days" (specific, cites the policy version)
