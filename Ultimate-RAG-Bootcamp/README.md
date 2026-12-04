@@ -17,8 +17,8 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 |---|---|---|
 | | **Part 1: RAG foundations** | |
 | 1 | Introduction | ✅ |
-| 2 | Introduction To RAG ([notes](#section-2-introduction-to-rag)) | 🟡 |
-| 3 | Core Components In RAG | ⏳ |
+| 2 | Introduction To RAG ([notes](#section-2-introduction-to-rag)) | ✅ |
+| 3 | Core Components In RAG ([notes](#section-3-core-components-in-rag)) | ✅ |
 | 4 | VS Code And Anaconda Installation | ⏳ |
 | 5 | Data Ingestion And Data Parsing Techniques | ⏳ |
 | 6 | Vector Embedding And Vector Databases | ⏳ |
@@ -129,3 +129,86 @@ Three ways to make an LLM work for your use case:
 | **Best for** | Prototypes, general tasks, small apps | A specific style/tone or domain language, high-volume consistent tasks | Knowledge bases, fast-changing info, support bots, regulated industries |
 
 **How I'd decide:** start with prompt engineering → if the model needs *knowledge* it doesn't have, add RAG → if it needs a *behaviour or style* prompts can't get, fine-tune. They can be combined.
+
+## Section 3: Core Components in RAG
+
+Every RAG pipeline has **3 phases**. Section 2 gave the overview; this section zooms into what happens inside each one.
+
+| Phase | When it runs | Input → Output |
+|---|---|---|
+| 1. Document ingestion & preprocessing | Once, ahead of time (and again when data changes) | Raw documents → vectors in a vector DB |
+| 2. Query processing | Every question | User question → relevant chunks + metadata |
+| 3. Generation | Every question | Question + chunks → final answer |
+
+### 3.1 Document ingestion & preprocessing
+
+**In simple words:** get all your documents into the vector database in a form that's easy to search.
+
+**Steps:**
+1. **Load** data from many sources: PDFs, Word docs, CSVs, websites, databases, images
+2. **Split** each document into smaller **chunks** with a text splitter (document splitter)
+3. **Embed** each chunk: an **embedding model** turns text into a vector, a list of numbers like `[0.6, 0.5, 0.4, 0.1, 0.7, ...]`
+4. **Store** the vectors (plus the original text and metadata) in a **vector database**
+
+**Why split into chunks?**
+- Every LLM has a **context window limit**. You can't paste a 1,000-page book into every prompt.
+- Smaller chunks make retrieval **more precise**: you send the LLM only the few paragraphs that answer the question, not the whole document.
+- Cheaper and faster: fewer tokens per call.
+
+> My note: the trade-off is chunk size. Too small and a chunk loses its meaning (half a sentence); too big and it mixes topics, so similarity search gets fuzzy. Section 8 covers chunking strategies.
+
+**Embedding models** (covered in Section 6):
+- Paid: OpenAI embeddings
+- Open source: Hugging Face models (e.g. sentence-transformers)
+
+**Vector databases** (covered in Section 7): FAISS, Chroma DB, Pinecone, DataStax Astra DB.
+A vector database stores vectors and can quickly find the ones **closest** to a given vector.
+
+### 3.2 Query processing
+
+**In simple words:** turn the question into a vector, then find the chunks whose vectors are closest to it.
+
+**Steps:**
+1. Take the user's question, e.g. *"What is RAG?"*
+2. **Embed the question** with the **same embedding model** used during ingestion (different models = vectors in different "spaces" that can't be compared)
+3. **Similarity search** in the vector DB to find the most relevant chunks (top-k)
+4. Get back the **retrieved results**: chunk 1, chunk 2, chunk 3...
+5. **Augment:** combine the original question + retrieved chunks + **metadata** (source, date, page) into one prompt
+
+**How "closest" is measured:**
+
+| Measure | Idea | Closer means |
+|---|---|---|
+| **Cosine similarity** | Angle between two vectors (direction, not length) | Higher score (max 1) |
+| **Euclidean distance** | Straight-line distance between two points | Smaller distance |
+
+> My note: cosine similarity is the most common default for text, because it compares *meaning direction* and ignores vector length. If vectors are normalized (length 1), cosine and Euclidean give the same ranking.
+
+### 3.3 Generation
+
+**In simple words:** the LLM reads the question plus the retrieved chunks and writes a human-sounding answer.
+
+- Input: **original query + augmented context**
+- LLM options: OpenAI, Llama via Groq (fast open-source models), Google Gemini, and others
+- Output: a summarized, conversational answer, grounded in your documents
+
+**Full flow in one line:**
+`documents → chunks → embeddings → vector DB` ... then per question: `question → embedding → similarity search → top-k chunks + metadata → LLM → answer`
+
+### 🎤 Interview questions (Section 3)
+
+**Q: Walk me through the components of a RAG pipeline.**
+Ingestion: load documents, split into chunks, embed each chunk, store in a vector DB. Query: embed the question with the same model, run similarity search, get the top-k chunks. Generation: put the question and chunks (with metadata) into the prompt and let the LLM answer from them.
+
+**Q: Why do we chunk documents?**
+LLMs have a context window limit, and smaller chunks make retrieval more precise and cheaper. Chunk size is a trade-off between keeping enough meaning and staying focused on one topic.
+
+**Q: Why must the query use the same embedding model as the documents?**
+Each model maps text into its own vector space. Vectors from two different models aren't comparable, so similarity search would return garbage.
+
+**Q: Cosine similarity vs Euclidean distance?**
+Cosine compares direction (meaning) and ignores length; Euclidean measures straight-line distance. For normalized vectors they rank results the same way. Cosine is the usual default for text.
+
+**Q: Where does metadata help?**
+It tells the LLM where a chunk came from (source, date, page), so answers are more accurate and can cite sources. It also allows filtering, e.g. only search 2024 documents.
+
