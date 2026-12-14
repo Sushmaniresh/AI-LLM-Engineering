@@ -19,8 +19,8 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 | 1 | Introduction | ✅ |
 | 2 | Introduction To RAG ([notes](#section-2-introduction-to-rag)) | ✅ |
 | 3 | Core Components In RAG ([notes](#section-3-core-components-in-rag)) | ✅ |
-| 4 | VS Code And Anaconda Installation | ⏳ |
-| 5 | Data Ingestion And Data Parsing Techniques | ⏳ |
+| 4 | VS Code And Anaconda Installation | ✅ |
+| 5 | Data Ingestion And Data Parsing Techniques ([cheatsheet](cheatsheets/01-data-ingestion-and-parsing.md)) | ✅ |
 | 6 | Vector Embedding And Vector Databases | ⏳ |
 | 7 | Vector Stores And Vector Databases | ⏳ |
 | 8 | Advanced Chunking And Preprocessing Techniques | ⏳ |
