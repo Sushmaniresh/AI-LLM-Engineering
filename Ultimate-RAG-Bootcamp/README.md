@@ -20,7 +20,7 @@ RAG depth (embedding models, vectorization, retrieval quality) was a gap in past
 | 2 | Introduction To RAG ([notes](#section-2-introduction-to-rag)) | ✅ |
 | 3 | Core Components In RAG ([notes](#section-3-core-components-in-rag)) | ✅ |
 | 4 | VS Code And Anaconda Installation | ✅ |
-| 5 | Data Ingestion And Data Parsing Techniques ([cheatsheet](cheatsheets/01-data-ingestion-and-parsing.md)) | ✅ |
+| 5 | Data Ingestion And Data Parsing Techniques ([notes](#section-5-data-ingestion-and-data-parsing-techniques) · [cheatsheet](cheatsheets/01-data-ingestion-and-parsing.md)) | ✅ |
 | 6 | Vector Embedding And Vector Databases | ⏳ |
 | 7 | Vector Stores And Vector Databases | ⏳ |
 | 8 | Advanced Chunking And Preprocessing Techniques | ⏳ |
@@ -212,3 +212,105 @@ Cosine compares direction (meaning) and ignores length; Euclidean measures strai
 **Q: Where does metadata help?**
 It tells the LLM where a chunk came from (source, date, page), so answers are more accurate and can cite sources. It also allows filtering, e.g. only search 2024 documents.
 
+
+## Section 5: Data Ingestion and Data Parsing Techniques
+
+**In simple words:** before RAG can search anything, every source (text, PDF, Word, CSV, Excel, JSON, SQL) has to become the same thing: a list of LangChain `Document` objects, split into chunks. This section is about getting from "messy file" to "clean chunks with good metadata".
+
+> Deeper notes, 2026 import fixes and production tools are in the [cheatsheet](cheatsheets/01-data-ingestion-and-parsing.md). Notebooks: `0-DataIngestParsing/1-6`.
+
+### 5.1 The `Document` object
+
+Every loader returns a list of these:
+
+```python
+from langchain_core.documents import Document
+
+doc = Document(
+    page_content="The text that gets embedded and searched.",
+    metadata={"source": "example.txt", "page": 1, "author": "...", "date_created": "2024-01-01"},
+)
+```
+
+| Field | What it holds | Why it matters |
+|---|---|---|
+| `page_content` | The text | This is what gets embedded |
+| `metadata` | A dict: source, page, date, type... | Citing sources, filtering ("only 2024 docs"), debugging bad answers |
+
+### 5.2 Text files and splitting
+
+| Loader | Use |
+|---|---|
+| `TextLoader(path, encoding="utf-8")` | One `.txt` file → one Document |
+| `DirectoryLoader(dir, glob="**/*.txt", loader_cls=TextLoader)` | A whole folder at once |
+
+**Three splitters:**
+
+| Splitter | How it splits | Good for | Watch out |
+|---|---|---|---|
+| `CharacterTextSplitter` | On one separator (e.g. `"\n"`), then by size | Text with clear delimiters | Can break mid-sentence; a piece longer than `chunk_size` stays too big |
+| `RecursiveCharacterTextSplitter` | Tries separators in order (`"\n\n"`, `"\n"`, `" "`, `""`) until pieces fit | **The default choice** for most text | Size is in characters, not tokens |
+| `TokenTextSplitter` | By model tokens | Matching a model's token limit exactly | Ignores sentence boundaries |
+
+- `chunk_size`: max size of one chunk
+- `chunk_overlap`: how much the end of one chunk repeats at the start of the next, so a sentence cut at the boundary still appears whole in one chunk (typically ~10-20% of `chunk_size`)
+
+### 5.3 PDFs
+
+| Loader | Notes |
+|---|---|
+| `PyPDFLoader` | Simple and reliable, **one Document per page** with page numbers in metadata |
+| `PyMuPDFLoader` | Faster, more metadata (author, creation date...) |
+
+**Why PDFs are hard:** text is stored as positioned glyphs, not paragraphs. Common problems: ligatures (`ﬁ` instead of `fi`), extra spaces and blank lines, headers/footers repeated on every page, tables flattened into a jumble, scanned pages with no text at all (need OCR).
+
+**The course's fix (`SmartPDFProcessor`):** load per page → clean the text (collapse whitespace, fix ligatures like `ﬁ`) → skip near-empty pages (under 50 characters) → split with `RecursiveCharacterTextSplitter` → add metadata (page, total pages, character count, chunk method).
+
+### 5.4 Word documents
+
+| Loader | Output |
+|---|---|
+| `Docx2txtLoader` | Whole file as one Document of plain text |
+| `UnstructuredWordDocumentLoader(mode="elements")` | One Document **per element** (Title, NarrativeText, ListItem...) with the element type in metadata, so structure is kept |
+
+### 5.5 CSV and Excel (structured data)
+
+| Approach | How | Trade-off |
+|---|---|---|
+| `CSVLoader` | **One row = one Document**, as `column: value` lines | Simple and good for record lookups, but loses table-level context |
+| Custom (pandas) | One Document per row with labelled fields ("Name: Laptop, Price: $999.99...") plus rich metadata (row index, product, category, price) | More work, but the metadata lets you filter (e.g. only Electronics) |
+| Excel with pandas | Read every sheet, one Document per sheet with `sheet_name` in metadata | Keeps which sheet a row came from |
+| `UnstructuredExcelLoader(mode="elements")` | Sheets as elements, tables also as HTML in metadata | Less control over format |
+
+### 5.6 JSON
+
+- `JSONLoader(file_path, jq_schema=".employees[]", text_content=False)`: **`jq_schema` is a path** that picks which part of the JSON becomes Documents (here, one per employee). `text_content=False` keeps each employee as a full JSON object instead of requiring a plain string.
+- `.jsonl` (JSON Lines): one record per line, so set `json_lines=True`.
+- **Custom processing** for nested data: walk the structure and write one readable text block per entity (e.g. an employee with their skills and projects), with IDs and type in metadata. Embedding raw JSON with braces and quotes works poorly.
+
+### 5.7 SQL databases
+
+- `SQLDatabase.from_uri("sqlite:///company.db")` lets you inspect the DB: `get_usable_table_names()`, `get_table_info()` (schema DDL).
+- **Custom SQL → Documents:** one Document per table (schema + sample rows), plus Documents for **relationships** from JOINs (e.g. an employee's name and role with the project they lead and its status). Rows become sentences so the embedding captures meaning.
+
+> My note: for exact questions ("total budget by department") RAG over rows is the wrong tool. Text-to-SQL (the LLM writes a query) is better. Row-to-text RAG fits fuzzy questions like "who works on data projects?".
+
+### 🎤 Interview questions (Section 5)
+
+**Q: What does a loader return?**
+A list of `Document` objects, each with `page_content` (the text to embed) and `metadata` (source, page and so on). Every source type ends up in this same shape.
+
+**Q: Which text splitter would you use by default and why?**
+`RecursiveCharacterTextSplitter`. It tries paragraph, then line, then word breaks, so chunks stay as natural as possible while respecting the size limit.
+
+**Q: What is `chunk_overlap` for?**
+So text cut at a chunk boundary still appears complete in at least one chunk. Too little loses context at the edges; too much duplicates content and costs more.
+
+**Q: What can go wrong with PDF parsing?**
+Ligatures and broken words, repeated headers and footers, flattened tables, multi-column order mixed up, and scanned pages with no text (need OCR). Clean the text before chunking and keep the page number in metadata.
+
+**Q: How would you ingest a CSV for RAG?**
+Turn each row into readable text with the column names, and keep row index, source and key fields in metadata for filtering. For exact aggregations, use SQL instead of RAG.
+
+**Q: How do you load only part of a JSON file?**
+`JSONLoader` with a `jq_schema` path such as `.employees[]`, and `json_lines=True` for `.jsonl`. For deeply nested data, write a custom function that flattens each entity into readable text.
